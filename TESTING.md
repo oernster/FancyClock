@@ -25,7 +25,7 @@ coverage measurement and the floor, so nothing else needs passing to it. Add
 formatting or lint regression passes `pytest` untouched. Run all four and read
 the exit code of each.
 
-**A full run takes a few seconds.** Measured on 2026-10-03: 433 tests on
+**A full run takes a few seconds.** Measured on 2026-12-17: 434 tests on
 Windows, all passing, in about 6 seconds.
 
 **Read the exit code, never the text.** The run prints the coverage table then
@@ -102,7 +102,7 @@ program:
 | `application/` | the services and the update check | hand-written fakes of every port (`tests/application/alarm_fakes.py` holds the alarm ones) |
 | `infrastructure/` | the JSON stores, the clock, the NTP source, the release source, the catalogues and the translations | real files in a temporary folder, the shipped data files, a loopback UDP server, a stand-in HTTP opener |
 | `installer/` | the setup program's operations, state and supporting modules | real files and folders in `tmp_path`, with hand-written fakes at the operating-system seams (`tests/installer/installer_fakes.py`) |
-| `ui/` | the chosen skin surviving a restart; the face showing the zone the alarms ring by | the real `ClockWindow` over a real `QApplication`, offscreen |
+| `ui/` | the chosen skin surviving a restart; the face showing the zone the alarms ring by; an update answer arriving after its window has gone | the real `ClockWindow` (the update check: its real controller over a plain widget) over a real `QApplication`, offscreen |
 | `structural/` | the rules no single test can see | the source tree and the shipped locale files |
 | `tests/` root | the package export and the version module | the package itself |
 

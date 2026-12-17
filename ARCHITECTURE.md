@@ -70,7 +70,8 @@ UI  -->  Application  -->  Domain  <--  Infrastructure
   missed-alarms summary, toasts and the sound player) and the update-check
   controller (`ui/update_check.py`: a launch check about 3 seconds after
   the window shows plus a 24 hour re-check, the worker thread whose result
-  crosses back through a Signal bound to a UI-thread QObject method, the
+  crosses back through a Signal bound to a UI-thread QObject method and is
+  dropped when quitting has already deleted the controller, the
   Download / Skip this version / Later prompt and the manual Help menu
   path that ignores the skip and reports every outcome). Localisation rule:
   anything built once and kept alive (the tray menu and the menu bar
